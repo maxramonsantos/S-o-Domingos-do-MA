@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}São Domingos do Maranhão{% endblock %}</title>
+  <meta name="description" content="Blog oficial sobre São Domingos do Maranhão – história, dados e comércio local." />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏙️</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{{ url_for('main.index') }}" class="logo">
+        <span class="logo-icon">🏙️</span>
+        <span class="logo-text">São Domingos <span class="logo-sub">do Maranhão</span></span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="{{ url_for('main.index') }}"      class="nav-link {% if request.endpoint == 'main.index' %}active{% endif %}">Início</a>
+        <a href="{{ url_for('historia.index') }}"  class="nav-link {% if request.blueprint == 'historia' %}active{% endif %}">História</a>
+        <a href="{{ url_for('dados.index') }}"     class="nav-link {% if request.blueprint == 'dados' %}active{% endif %}">Dados</a>
+        <a href="{{ url_for('lojas.index') }}"     class="nav-link {% if request.blueprint == 'lojas' %}active{% endif %}">Lojas</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2025 Blog São Domingos do Maranhão &nbsp;|&nbsp; Dados: IBGE · PNUD</p>
+      <p class="footer-sub">Coordenadas: 5° 34′ 24″ S, 44° 23′ 06″ O &nbsp;|&nbsp; Fundada em 24/09/1952</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

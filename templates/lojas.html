@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Lojas — São Domingos do Maranhão{% endblock %}
+
+{% block content %}
+
+<section class="page-hero page-hero--lojas">
+  <div class="container">
+    <h1>Lojas &amp; Comércio Local</h1>
+    <p>Guia do comércio de São Domingos do Maranhão — encontre o que você precisa pertinho de casa.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <!-- FILTROS -->
+    <div class="filtros">
+      {% for cat in categorias %}
+      <button class="filtro-btn {% if cat == 'Todas' %}active{% endif %}" data-cat="{{ cat }}">
+        {{ cat }}
+      </button>
+      {% endfor %}
+    </div>
+
+    <!-- GRID DE LOJAS -->
+    <div class="lojas-grid" id="lojasGrid">
+      {% for loja in lojas %}
+      <article class="loja-card" data-cat="{{ loja.categoria }}">
+        <div class="loja-header">
+          <span class="loja-icone">{{ loja.icone }}</span>
+          <span class="loja-categoria">{{ loja.categoria }}</span>
+        </div>
+        <h3 class="loja-nome">{{ loja.nome }}</h3>
+        <p class="loja-desc">{{ loja.descricao }}</p>
+        <ul class="loja-info">
+          <li><span class="loja-info-icon">📍</span> {{ loja.endereco }}</li>
+          <li><span class="loja-info-icon">📞</span> {{ loja.telefone }}</li>
+          <li><span class="loja-info-icon">🕐</span> {{ loja.horario }}</li>
+        </ul>
+      </article>
+      {% endfor %}
+    </div>
+
+    <p class="lojas-count" id="lojasCount">Exibindo {{ lojas|length }} estabelecimentos</p>
+
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const btns = document.querySelectorAll('.filtro-btn');
+  const cards = document.querySelectorAll('.loja-card');
+  const count = document.getElementById('lojasCount');
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.cat;
+      let visible = 0;
+      cards.forEach(card => {
+        if (cat === 'Todas' || card.dataset.cat === cat) {
+          card.style.display = '';
+          visible++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      count.textContent = `Exibindo ${visible} estabelecimento${visible !== 1 ? 's' : ''}`;
+    });
+  });
+</script>
+{% endblock %}

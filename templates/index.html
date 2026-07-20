@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}São Domingos do Maranhão — Início{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <span class="hero-badge">Município do Maranhão</span>
+    <h1 class="hero-title">São Domingos<br/>do Maranhão</h1>
+    <p class="hero-sub">Uma cidade marcada pela história, pelos dados que a definem<br/>e pelo comércio que a move todos os dias.</p>
+    <div class="hero-stats">
+      <div class="stat-pill">👥 34.034 hab.</div>
+      <div class="stat-pill">📐 1.151 km²</div>
+      <div class="stat-pill">📅 Desde 1952</div>
+    </div>
+    <div class="hero-ctas">
+      <a href="{{ url_for('historia.index') }}" class="btn btn-primary">Conhecer a História</a>
+      <a href="{{ url_for('dados.index') }}"    class="btn btn-secondary">Ver os Dados</a>
+    </div>
+  </div>
+</section>
+
+<!-- CARDS DE SEÇÕES -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Explore a Cidade</h2>
+    <p class="section-sub">Tudo que você precisa saber sobre São Domingos do Maranhão em um só lugar.</p>
+    <div class="cards-grid">
+
+      <a href="{{ url_for('historia.index') }}" class="card card-link">
+        <div class="card-icon">📜</div>
+        <h3 class="card-title">História</h3>
+        <p class="card-desc">Das origens em 1894 à criação do município em 1952 — conheça como tudo começou às margens da Lagoa do Zé Feio.</p>
+        <span class="card-cta">Ler história →</span>
+      </a>
+
+      <a href="{{ url_for('dados.index') }}" class="card card-link">
+        <div class="card-icon">📊</div>
+        <h3 class="card-title">Dados do Município</h3>
+        <p class="card-desc">Indicadores de população, educação, economia e infraestrutura com fontes do IBGE e PNUD.</p>
+        <span class="card-cta">Ver dados →</span>
+      </a>
+
+      <a href="{{ url_for('lojas.index') }}" class="card card-link">
+        <div class="card-icon">🏪</div>
+        <h3 class="card-title">Lojas Disponíveis</h3>
+        <p class="card-desc">Guia completo do comércio local: supermercados, farmácias, restaurantes, vestuário e muito mais.</p>
+        <span class="card-cta">Ver lojas →</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- DESTAQUES RÁPIDOS -->
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">Fatos Rápidos</h2>
+    <div class="facts-grid">
+      <div class="fact-item">
+        <span class="fact-num">73<small>anos</small></span>
+        <span class="fact-label">de município</span>
+      </div>
+      <div class="fact-item">
+        <span class="fact-num">34<small>mil</small></span>
+        <span class="fact-label">habitantes (2022)</span>
+      </div>
+      <div class="fact-item">
+        <span class="fact-num">97,8<small>%</small></span>
+        <span class="fact-label">taxa de escolarização</span>
+      </div>
+      <div class="fact-item">
+        <span class="fact-num">7</span>
+        <span class="fact-label">municípios vizinhos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
